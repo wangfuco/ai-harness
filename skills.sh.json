@@ -3,19 +3,19 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Readiness gates",
-      "description": "Focused checks for load-bearing gaps before execution.",
-      "skills": [
-        "problem-readiness",
-        "design-readiness"
-      ]
+      "title": "Consulting",
+      "description": "Work a case or review it independently.",
+      "skills": ["consult", "case-review"]
     },
     {
-      "title": "Consulting workplans",
-      "description": "Synthesize testable workplans from well-framed consulting problems.",
-      "skills": [
-        "workplan-synthesis"
-      ]
+      "title": "Single stages",
+      "description": "Stop after framing, planning or testing evidence.",
+      "skills": ["problem-readiness", "workplan-synthesis", "evidence-research"]
+    },
+    {
+      "title": "Engineering",
+      "description": "Check a design before implementation.",
+      "skills": ["design-readiness"]
     }
   ]
 }

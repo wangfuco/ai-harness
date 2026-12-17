@@ -1,0 +1,4 @@
+interface:
+  display_name: "Consult"
+  short_description: "Work from a brief to a defensible answer"
+  default_prompt: "Use $consult to investigate this question and deliver a decision memo."

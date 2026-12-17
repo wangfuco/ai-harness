@@ -1,4 +1,4 @@
 interface:
   display_name: "Workplan Synthesis"
-  short_description: "Synthesize testable consulting workplans"
-  default_prompt: "Use $workplan-synthesis to synthesize a concise, testable workplan from this consulting problem."
+  short_description: "Decide what to test first and why"
+  default_prompt: "Use $workplan-synthesis to turn this question into a testable plan."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Case Review"
+  short_description: "Find consequential flaws in a case or one stage"
+  default_prompt: "Use $case-review to check this work against the brief and evidence."

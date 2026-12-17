@@ -1,4 +1,4 @@
 interface:
   display_name: "Evidence Research"
-  short_description: "Research traceable evidence for assigned tests"
-  default_prompt: "Use $evidence-research to build a traceable evidence base for these assigned hypotheses and tests."
+  short_description: "Test claims against traceable evidence"
+  default_prompt: "Use $evidence-research to test these claims and report the evidence."

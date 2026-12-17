@@ -1,104 +1,44 @@
-# Design Readiness
+# AI Harness
 
-A lightweight, universal agent skill suite for deciding whether a problem or design plan is ready to proceed.
+Two prompts for consulting work. Use [consult](skills/consult/SKILL.md) to do the work and [case-review](skills/case-review/SKILL.md) when you want a second opinion.
 
-`problem-readiness` sharpens a seed consulting problem one high-information question at a time. `design-readiness` then dry-runs enough of a proposed execution path to find only load-bearing gaps before implementation.
+```text
+Use $consult to decide whether we should add a shift.
+Use the attached order and machine logs. Write a short note for the plant manager.
+```
 
-`workplan-synthesis` converts a good consulting problem into a concise workplan comprising a governing model, MECE subquestions, falsifiable hypotheses, and predeclared adjudicating tests.
+```text
+Use $case-review to check this note against the brief and logs.
+Flag only issues that could change the decision.
+```
 
-`evidence-research` builds a traceable evidence base for assigned hypotheses and tests through source quality checks, adaptive research, critical examination, and calibrated handoff. It leaves material modeling to Analysis and final adjudication to the Case Lead.
+For an independent review, give a fresh context the brief, relevant sources and result. Return any finding to the executor. Review is optional.
 
-`problem-readiness` is derived from and pays tribute to Rkamirage's [`frame-challenge.md`](https://github.com/Rkamirage/consulting-research-to-output/blob/main/skills/run-consulting-research-to-output/references/frame-challenge.md) in the excellent [Consulting Research to Output](https://github.com/Rkamirage/consulting-research-to-output) skill suite.
+## Where to start and stop
 
-The skill is not based on `grill-me`. It practices the same spirit: test a plan against the realities of execution, surface consequential uncertainty early, and prevent downstream work from collapsing because foundational decisions were left unresolved.
+| Stage | Move on when… | If it fails… |
+|---|---|---|
+| Frame | We know what the answer must enable. | Ask for missing intent. |
+| Plan | A feasible test could change our view. | Reconsider the mechanism. |
+| Investigate | The strongest challenge has been tested or the gap is explicit. | Change the test if it cannot discriminate. |
+| Judge | We can defend an answer or explain why it depends. | Recheck only what could change the answer or confidence in it. |
+| Communicate | The reader has the requested deliverable. | Fix wording here. Send unsupported claims back to Judge. |
 
-The skill is designed for a two-agent workflow. One agent first investigates with the user and develops an understanding of the problem; `design_readiness` then evaluates the resulting plan or answer in a separate context. This separation helps prevent exploratory discussion and accumulated context from polluting the readiness judgment.
+Enter at any stage. “Judge these results” and “turn this decision into an email” both work with `$consult`. Skip settled work. If the goal changes, return to Frame. If evidence runs out, state what still holds.
+
+## Standalone skills
+
+- [problem-readiness](skills/problem-readiness/SKILL.md) asks a question or returns a frame.
+- [workplan-synthesis](skills/workplan-synthesis/SKILL.md) stops at a testable plan.
+- [evidence-research](skills/evidence-research/SKILL.md) returns findings, calculations and gaps.
+- [design-readiness](skills/design-readiness/SKILL.md) checks an engineering plan before implementation.
 
 ## Install
 
-Install with the Skills CLI:
+From this checkout, run `npx skills add .` or copy individual folders from `skills/`. Each works alone. The five stages are instructions for the model. No runner or stored state is required.
 
-```bash
-npx skills add wangfuco/ai-harness
-```
+[Design and ablation results (中文)](consulting-design.md) · [Method notes](methodology.md) · [Behavior checks](evals/cases.md) · [Original framing, planning and research prompts](https://github.com/wangfuco/ai-harness/tree/62685f82d3d91f317bff7cf78caf50544ff8dce0/skills)
 
-Or copy [`skills/design-readiness`](skills/design-readiness/), [`skills/problem-readiness`](skills/problem-readiness/), [`skills/workplan-synthesis`](skills/workplan-synthesis/), or [`skills/evidence-research`](skills/evidence-research/) into the skills directory used by your agent.
-
-## Use
-
-```text
-Use $design-readiness to assess whether this plan is ready to proceed:
-
-[paste or link the plan]
-```
-
-For problem framing:
-
-```text
-Use $problem-readiness to improve this consulting problem:
-
-[paste the seed problem]
-```
-
-For workplan synthesis:
-
-```text
-Use $workplan-synthesis to synthesize a consulting workplan:
-
-[paste the good consulting problem]
-```
-
-The skill returns one concise workplan containing:
-
-- `M` — governing model
-- `SQ` — decomposition
-- `H` — hypotheses
-- `T` — tests
-
-For evidence research:
-
-```text
-Use $evidence-research to build a traceable evidence base for these assigned hypotheses and tests:
-
-[paste the hypotheses, tests, and their criteria]
-```
-
-The skill returns a traceable synthesis of supporting and contradicting evidence, unresolved conflicts, limitations, and remaining uncertainty. It assesses each assigned test as supported, refuted, or inconclusive.
-
-The readiness skills return exactly one of:
-
-- `FACTS_NEEDED`
-- `CONSTRAINTS_NEEDED`
-- `ROUTE_NEEDED`
-- `EXPERIMENT_NEEDED`
-- `READY`
-
-Each verdict includes a short explanation. The skill reads available local files before declaring information missing and does not search online or implement the plan.
-
-## Repository layout
-
-```text
-skills/
-├── design-readiness/
-│   ├── SKILL.md
-│   └── agents/
-│       └── openai.yaml
-├── evidence-research/
-│   ├── SKILL.md
-│   └── agents/
-│       └── openai.yaml
-├── problem-readiness/
-│   ├── SKILL.md
-│   └── agents/
-│       └── openai.yaml
-└── workplan-synthesis/
-    ├── SKILL.md
-    └── agents/
-        └── openai.yaml
-```
-
-The `SKILL.md` contract is portable across agents that support the universal skill format. `agents/openai.yaml` adds optional Codex interface metadata.
-
-## License
+Problem framing was adapted from Rkamirage’s [Frame Challenge](https://github.com/Rkamirage/consulting-research-to-output/blob/main/skills/run-consulting-research-to-output/references/frame-challenge.md). The wider [consulting suite](https://github.com/Rkamirage/consulting-research-to-output) inspired the case method.
 
 [MIT](LICENSE)
