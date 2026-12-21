@@ -8,6 +8,8 @@ A lightweight, universal agent skill suite for deciding whether a problem or des
 
 `evidence-research` builds a traceable evidence base for assigned hypotheses and tests through source quality checks, adaptive research, critical examination, and calibrated handoff. It leaves material modeling to Analysis and final adjudication to the Case Lead.
 
+[`analyze-and-judge`](skills/analyze-and-judge/SKILL.md) tests hypotheses against the evidence, checks calculations and decision boundaries, and explains when the recommendation holds.
+
 `problem-readiness` is derived from and pays tribute to Rkamirage's [`frame-challenge.md`](https://github.com/Rkamirage/consulting-research-to-output/blob/main/skills/run-consulting-research-to-output/references/frame-challenge.md) in the excellent [Consulting Research to Output](https://github.com/Rkamirage/consulting-research-to-output) skill suite.
 
 The skill is not based on `grill-me`. It practices the same spirit: test a plan against the realities of execution, surface consequential uncertainty early, and prevent downstream work from collapsing because foundational decisions were left unresolved.
@@ -22,7 +24,7 @@ Install with the Skills CLI:
 npx skills add wangfuco/ai-harness
 ```
 
-Or copy [`skills/design-readiness`](skills/design-readiness/), [`skills/problem-readiness`](skills/problem-readiness/), [`skills/workplan-synthesis`](skills/workplan-synthesis/), or [`skills/evidence-research`](skills/evidence-research/) into the skills directory used by your agent.
+Or copy [`skills/design-readiness`](skills/design-readiness/), [`skills/problem-readiness`](skills/problem-readiness/), [`skills/workplan-synthesis`](skills/workplan-synthesis/), [`skills/evidence-research`](skills/evidence-research/), or [`skills/analyze-and-judge`](skills/analyze-and-judge/) into the skills directory used by your agent.
 
 ## Use
 
@@ -65,6 +67,14 @@ Use $evidence-research to build a traceable evidence base for these assigned hyp
 
 The skill returns a traceable synthesis of supporting and contradicting evidence, unresolved conflicts, limitations, and remaining uncertainty. It assesses each assigned test as supported, refuted, or inconclusive.
 
+To decide between options after gathering evidence, try the following prompt.
+
+```text
+Use $analyze-and-judge to evaluate these options and explain what would change the recommendation.
+
+[paste the decision criteria, hypotheses, tests, and evidence]
+```
+
 The readiness skills return exactly one of:
 
 - `FACTS_NEEDED`
@@ -79,6 +89,10 @@ Each verdict includes a short explanation. The skill reads available local files
 
 ```text
 skills/
+├── analyze-and-judge/
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
 ├── design-readiness/
 │   ├── SKILL.md
 │   └── agents/
